@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drive Lock | Safer Phone Automation</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="topbar" aria-label="Main navigation">
+    <a class="brand" href="#app" aria-label="Drive Lock home">
+      <span class="brand-mark">DL</span>
+      <span>Drive Lock</span>
+    </a>
+    <nav class="nav-links" aria-label="Page sections">
+      <a href="#app">Demo</a>
+      <a href="#how">How it works</a>
+      <a href="#safety">Safety rules</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="experience" id="app" aria-labelledby="app-title">
+      <div class="experience-copy">
+        <p class="eyebrow">Speed aware phone safety</p>
+        <h1 id="app-title">Your phone locks when the drive gets too fast.</h1>
+        <p class="intro">
+          Drive Lock connects phone access to vehicle speed, keeping calls, messages, and apps out of reach when the car
+          crosses your safe limit.
+        </p>
+        <div class="quick-actions" aria-label="Primary actions">
+          <a class="button primary" href="#demo-panel">Try the speed test</a>
+          <a class="button secondary" href="#how">See the flow</a>
+        </div>
+      </div>
+
+      <div class="dashboard" id="demo-panel" aria-label="Interactive speed lock demo">
+        <div class="road-panel" aria-hidden="true">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80"
+            alt="">
+          <div class="road-overlay"></div>
+          <div class="car-light left"></div>
+          <div class="car-light right"></div>
+        </div>
+
+        <div class="controls-panel">
+          <div class="status-strip">
+            <div>
+              <span class="label">Vehicle speed</span>
+              <strong><span id="speedValue">42</span> km/h</strong>
+            </div>
+            <div>
+              <span class="label">Lock above</span>
+              <strong><span id="limitValue">60</span> km/h</strong>
+            </div>
+            <div>
+              <span class="label">Phone state</span>
+              <strong id="stateValue">Open</strong>
+            </div>
+          </div>
+
+          <label class="range-field" for="speedRange">
+            <span>Current speed</span>
+            <input id="speedRange" type="range" min="0" max="140" value="42" step="1">
+          </label>
+
+          <label class="range-field" for="limitRange">
+            <span>Safety limit</span>
+            <input id="limitRange" type="range" min="20" max="120" value="60" step="5">
+          </label>
+
+          <div class="mode-row" aria-label="Phone mode controls">
+            <button class="chip active" type="button" data-mode="driver">Driver mode</button>
+            <button class="chip" type="button" data-mode="passenger">Passenger mode</button>
+          </div>
+
+          <div class="demo-actions" aria-label="Speed demo controls">
+            <button class="demo-button" type="button" id="demoButton">Run demo drive</button>
+            <button class="demo-button quiet" type="button" id="resetButton">Reset safe speed</button>
+          </div>
+
+          <div class="phone-shell" aria-live="polite">
+            <div class="phone-camera"></div>
+            <div class="phone-screen" id="phoneScreen">
+              <p class="phone-time" id="phoneTime">09:41</p>
+              <div class="lock-icon" id="lockIcon" aria-hidden="true"></div>
+              <h2 id="phoneTitle">Phone available</h2>
+              <p id="phoneMessage">Speed is under your safety limit. Navigation and music controls stay easy to reach.
+              </p>
+              <div class="phone-actions">
+                <button type="button" id="emergencyButton">Emergency call</button>
+                <button type="button" id="verifyButton">Passenger verify</button>
+              </div>
+            </div>
+          </div>
+
+          <p class="result-note" id="resultNote">Move the speed slider to test the lock response.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps-section" id="how" aria-labelledby="how-title">
+      <div class="section-heading">
+        <p class="eyebrow">Simple flow</p>
+        <h2 id="how-title">Built for real driving moments.</h2>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card">
+          <img src="https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?auto=format&fit=crop&w=900&q=80"
+            alt="Car dashboard on a road">
+          <span>01</span>
+          <h3>Detect motion</h3>
+          <p>Speed comes from the vehicle, GPS, or a trusted Bluetooth connection.</p>
+        </article>
+        <article class="step-card">
+          <img src="https://images.unsplash.com/photo-1512428559087-560fa5ceab42?auto=format&fit=crop&w=900&q=80"
+            alt="Person holding a phone">
+          <span>02</span>
+          <h3>Compare limit</h3>
+          <p>The phone checks your chosen limit and watches for risky movement.</p>
+        </article>
+        <article class="step-card">
+          <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=900&q=80"
+            alt="Car driving on a highway">
+          <span>03</span>
+          <h3>Lock distractions</h3>
+          <p>Messages, social apps, and typing pause until the drive slows down.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="safety-section" id="safety" aria-labelledby="safety-title">
+      <div class="safety-copy">
+        <p class="eyebrow">Safety rules</p>
+        <h2 id="safety-title">Locked does not mean helpless.</h2>
+        <p>
+          Emergency calling, navigation guidance, and essential vehicle alerts remain available, while distracting
+          actions stay blocked above the speed limit.
+        </p>
+      </div>
+      <div class="rules-list" aria-label="Safety rules">
+        <article>
+          <span class="rule-dot"></span>
+          <div>
+            <h3>Emergency access stays open</h3>
+            <p>One tap keeps emergency calls reachable from the lock screen.</p>
+          </div>
+        </article>
+        <article>
+          <span class="rule-dot"></span>
+          <div>
+            <h3>Passenger mode needs proof</h3>
+            <p>A short verification step helps prevent drivers from bypassing the lock.</p>
+          </div>
+        </article>
+        <article>
+          <span class="rule-dot"></span>
+          <div>
+            <h3>Parents and fleets can set limits</h3>
+            <p>Shared rules can protect teen drivers, delivery teams, and company vehicles.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Drive safer. Let the phone wait.</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
