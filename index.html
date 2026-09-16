@@ -4,43 +4,70 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Drive Lock | Safer Phone Automation</title>
+  <meta name="description" content="DriveLock AI combines AI-powered traffic intelligence with speed-aware driver safety for road risk detection and driver distraction prevention.">
+  <title>DriveLock AI | AI Traffic Intelligence + Driver Safety</title>
   <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
   <header class="topbar" aria-label="Main navigation">
-    <a class="brand" href="#app" aria-label="Drive Lock home">
+    <a class="brand" href="#home" aria-label="DriveLock AI home">
       <span class="brand-mark">DL</span>
-      <span>Drive Lock</span>
+      <span>DriveLock AI</span>
     </a>
-    <nav class="nav-links" aria-label="Page sections">
-      <a href="#app">Demo</a>
-      <a href="#how">How it works</a>
-      <a href="#safety">Safety rules</a>
+    <nav class="nav-links" aria-label="Main site navigation">
+      <a href="#home">Home</a>
+      <a href="#traffic-intelligence">Traffic Intelligence</a>
+      <a href="#ai-traffic-detection">AI Traffic Detection</a>
+      <a href="#live-alerts">Live Alerts</a>
+      <a href="#traffic-map">Traffic Map</a>
+      <a href="#analytics">Analytics</a>
+      <a href="#driver-safety">Driver Safety</a>
+      <a href="#safety-rules">Safety Rules</a>
     </nav>
   </header>
 
-  <main>
-    <section class="experience" id="app" aria-labelledby="app-title">
+  <main class="page-shell">
+    <section class="experience" id="home" aria-labelledby="app-title">
       <div class="experience-copy">
-        <p class="eyebrow">Speed aware phone safety</p>
-        <h1 id="app-title">Your phone locks when the drive gets too fast.</h1>
+        <p class="eyebrow">AI Traffic Intelligence + Driver Safety</p>
+
+        <div class="problem-block" aria-label="Problem statement">
+          <span class="problem-label">THE PROBLEM</span>
+          <h2 class="problem-headline">DANGER HAPPENS<br><span>IN SECONDS.</span></h2>
+          <div class="problem-rule" aria-hidden="true"></div>
+          <p class="problem-copy">Speed. Distraction. Red lights. Wrong-side driving. By the time a driver notices the danger, it can already be too late.</p>
+          <div class="problem-flow" aria-label="Detection flow">
+            <span>● DETECT</span>
+            <span>→</span>
+            <span>UNDERSTAND</span>
+            <span>→</span>
+            <span>ALERT</span>
+          </div>
+        </div>
+
+        <div class="hero-spotlight" aria-label="Real-time road safety monitoring">
+          <div class="hero-spotlight-line">REAL-TIME</div>
+          <div class="hero-spotlight-line strong">ROAD SAFETY</div>
+          <p>Detect danger before it becomes an incident.</p>
+          <span class="hero-spotlight-status"><span class="status-dot"></span> AI MONITORING ACTIVE</span>
+        </div>
+
+        <h1 id="app-title">AI that detects danger. Technology that helps prevent it.</h1>
         <p class="intro">
-          Drive Lock connects phone access to vehicle speed, keeping calls, messages, and apps out of reach when the car
-          crosses your safe limit.
+          DriveLock AI combines real-time traffic intelligence with speed-aware driver safety to detect road violations,
+          identify dangerous situations, and reduce driver distraction.
         </p>
         <div class="quick-actions" aria-label="Primary actions">
-          <a class="button primary" href="#demo-panel">Try the speed test</a>
-          <a class="button secondary" href="#how">See the flow</a>
+          <a class="button primary" href="#traffic-intelligence">Open Traffic Intelligence</a>
+          <a class="button secondary" href="#driver-safety">Try Drive Lock</a>
         </div>
       </div>
 
       <div class="dashboard" id="demo-panel" aria-label="Interactive speed lock demo">
         <div class="road-panel" aria-hidden="true">
-          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80"
-            alt="">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80" alt="Road and vehicle motion background">
           <div class="road-overlay"></div>
           <div class="car-light left"></div>
           <div class="car-light right"></div>
@@ -58,23 +85,23 @@
             </div>
             <div>
               <span class="label">Phone state</span>
-              <strong id="stateValue">Open</strong>
+              <strong id="stateValue">SAFE</strong>
             </div>
           </div>
 
           <label class="range-field" for="speedRange">
             <span>Current speed</span>
-            <input id="speedRange" type="range" min="0" max="140" value="42" step="1">
+            <input id="speedRange" type="range" min="0" max="140" value="42" step="1" aria-label="Current speed">
           </label>
 
           <label class="range-field" for="limitRange">
             <span>Safety limit</span>
-            <input id="limitRange" type="range" min="20" max="120" value="60" step="5">
+            <input id="limitRange" type="range" min="20" max="120" value="60" step="5" aria-label="Safety limit">
           </label>
 
           <div class="mode-row" aria-label="Phone mode controls">
-            <button class="chip active" type="button" data-mode="driver">Driver mode</button>
-            <button class="chip" type="button" data-mode="passenger">Passenger mode</button>
+            <button class="chip active" type="button" data-mode="driver" aria-pressed="true">Driver mode</button>
+            <button class="chip" type="button" data-mode="passenger" aria-pressed="false">Passenger mode</button>
           </div>
 
           <div class="demo-actions" aria-label="Speed demo controls">
@@ -83,13 +110,12 @@
           </div>
 
           <div class="phone-shell" aria-live="polite">
-            <div class="phone-camera"></div>
+            <div class="phone-camera" aria-hidden="true"></div>
             <div class="phone-screen" id="phoneScreen">
               <p class="phone-time" id="phoneTime">09:41</p>
               <div class="lock-icon" id="lockIcon" aria-hidden="true"></div>
               <h2 id="phoneTitle">Phone available</h2>
-              <p id="phoneMessage">Speed is under your safety limit. Navigation and music controls stay easy to reach.
-              </p>
+              <p id="phoneMessage">Speed is under your safety limit. Navigation and music controls stay easy to reach.</p>
               <div class="phone-actions">
                 <button type="button" id="emergencyButton">Emergency call</button>
                 <button type="button" id="verifyButton">Passenger verify</button>
@@ -102,78 +128,382 @@
       </div>
     </section>
 
-    <section class="steps-section" id="how" aria-labelledby="how-title">
-      <div class="section-heading">
-        <p class="eyebrow">Simple flow</p>
-        <h2 id="how-title">Built for real driving moments.</h2>
+    <section class="info-strip" aria-label="Platform overview">
+      <article class="mini-card">
+        <span class="mini-label">Traffic detection</span>
+        <strong>Helmet, red-light, wrong-side, triple riding</strong>
+      </article>
+      <article class="mini-card">
+        <span class="mini-label">Road risk</span>
+        <strong>Congestion, speed surges, accident escalation</strong>
+      </article>
+      <article class="mini-card">
+        <span class="mini-label">Driver protection</span>
+        <strong>Safe Driving Mode for distraction reduction</strong>
+      </article>
+      <article class="mini-card">
+        <span class="mini-label">Response flow</span>
+        <strong>Detect → Understand → Alert → Prevent → Analyze</strong>
+      </article>
+    </section>
+
+    <section class="panel" id="traffic-intelligence" aria-labelledby="traffic-title">
+      <div class="panel-header">
+        <div>
+          <p class="eyebrow">Traffic Intelligence</p>
+          <h2 class="panel-title" id="traffic-title">Road Safety Dashboard</h2>
+        </div>
+        <div class="status-chip info" id="liveDemoBadge">Demo Simulation</div>
       </div>
-      <div class="steps-grid">
-        <article class="step-card">
-          <img src="https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?auto=format&fit=crop&w=900&q=80"
-            alt="Car dashboard on a road">
-          <span>01</span>
-          <h3>Detect motion</h3>
-          <p>Speed comes from the vehicle, GPS, or a trusted Bluetooth connection.</p>
-        </article>
-        <article class="step-card">
-          <img src="https://images.unsplash.com/photo-1512428559087-560fa5ceab42?auto=format&fit=crop&w=900&q=80"
-            alt="Person holding a phone">
-          <span>02</span>
-          <h3>Compare limit</h3>
-          <p>The phone checks your chosen limit and watches for risky movement.</p>
-        </article>
-        <article class="step-card">
-          <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=900&q=80"
-            alt="Car driving on a highway">
-          <span>03</span>
-          <h3>Lock distractions</h3>
-          <p>Messages, social apps, and typing pause until the drive slows down.</p>
-        </article>
+
+      <div class="summary-grid" id="summaryGrid" aria-live="polite"></div>
+
+      <div class="dashboard-grid" style="margin-top: 22px;">
+        <div class="dashboard-panel">
+          <div class="panel-header compact-header">
+            <h3 class="panel-title">Live Traffic / Video</h3>
+            <button class="secondary-button" type="button" id="liveDemoToggle">LIVE DEMO</button>
+          </div>
+
+          <div class="camera-toolbar">
+            <div class="camera-meta-block">
+              <span class="field-label">Camera</span>
+              <button class="camera-button" type="button">CAM-04 <span>▾</span></button>
+            </div>
+            <div class="camera-meta-block">
+              <span class="field-label">Status</span>
+              <span class="live-indicator">● ONLINE</span>
+            </div>
+            <div class="camera-meta-block">
+              <span class="field-label">Location</span>
+              <span class="camera-location">Sector 17 Junction</span>
+            </div>
+          </div>
+
+          <div class="traffic-visual" aria-label="Live traffic simulation">
+            <div class="detection-layer">
+              <span class="detection-tag danger">VEHICLE #104</span>
+              <span class="detection-tag warning">HELMET: NOT DETECTED</span>
+              <span class="detection-tag info">WRONG SIDE</span>
+            </div>
+            <div class="scene-grid">
+              <span class="lane road-a"></span>
+              <span class="lane road-b"></span>
+              <span class="lane road-c"></span>
+              <span class="signal signal-top"></span>
+              <span class="vehicle v1"></span>
+              <span class="vehicle v2"></span>
+              <span class="vehicle v3"></span>
+              <span class="vehicle v4"></span>
+              <span class="marker marker-a">AI</span>
+              <span class="marker marker-b">3 RIDERS</span>
+            </div>
+            <div class="traffic-metrics">
+              <div>
+                <span>Vehicles</span>
+                <strong>87</strong>
+              </div>
+              <div>
+                <span>Avg speed</span>
+                <strong>14 km/h</strong>
+              </div>
+              <div>
+                <span>Density</span>
+                <strong>HIGH</strong>
+              </div>
+              <div>
+                <span>Signal</span>
+                <strong>92%</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="traffic-chart" id="trafficChart" aria-label="Traffic trend chart"></div>
+        </div>
+
+        <div class="dashboard-panel" id="live-alerts">
+          <div class="panel-header compact-header">
+            <h3 class="panel-title">Live Alerts</h3>
+            <span class="status-chip warning">14 Alerts</span>
+          </div>
+          <div class="alert-filters" aria-label="Alert filters">
+            <button class="filter-button active" type="button" data-filter="all">All</button>
+            <button class="filter-button" type="button" data-filter="critical">Critical</button>
+            <button class="filter-button" type="button" data-filter="violations">Violations</button>
+            <button class="filter-button" type="button" data-filter="traffic">Traffic</button>
+          </div>
+          <div class="list-stack" id="alertsList" aria-live="polite"></div>
+          <button class="view-all-btn" type="button">View all alerts</button>
+        </div>
       </div>
     </section>
 
-    <section class="safety-section" id="safety" aria-labelledby="safety-title">
-      <div class="safety-copy">
-        <p class="eyebrow">Safety rules</p>
-        <h2 id="safety-title">Locked does not mean helpless.</h2>
-        <p>
-          Emergency calling, navigation guidance, and essential vehicle alerts remain available, while distracting
-          actions stay blocked above the speed limit.
-        </p>
+    <section class="panel" aria-labelledby="violations-title">
+      <div class="panel-header">
+        <div>
+          <p class="eyebrow">Detection Modules</p>
+          <h2 class="panel-title" id="violations-title">Violation Breakdown</h2>
+        </div>
+        <span class="status-chip low">AI Demo</span>
       </div>
-      <div class="rules-list" aria-label="Safety rules">
-        <article>
-          <span class="rule-dot"></span>
-          <div>
-            <h3>Emergency access stays open</h3>
-            <p>One tap keeps emergency calls reachable from the lock screen.</p>
+      <div class="list-stack" id="violationsList"></div>
+    </section>
+
+    <section class="panel" id="ai-traffic-detection" aria-labelledby="video-analysis-title">
+      <div class="panel-header">
+        <div>
+          <p class="eyebrow">AI Traffic Detection</p>
+          <h2 class="panel-title" id="video-analysis-title">AI Traffic Detection</h2>
+        </div>
+        <span class="status-chip info" id="analysisModeBadge">READY</span>
+      </div>
+
+      <div class="ai-detection-layout">
+        <div class="video-panel">
+          <label class="upload-box" id="uploadBox" tabindex="0" aria-label="Upload traffic video">
+            <input class="hidden-file-input" id="videoInput" type="file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov">
+            <span class="upload-label">
+              <span class="upload-icon" aria-hidden="true">📹</span>
+              <span><strong>UPLOAD TRAFFIC VIDEO</strong></span>
+              <span>Upload a traffic video to detect vehicles, violations, congestion and road-safety incidents</span>
+              <span class="upload-help">Supported: MP4, WEBM, MOV</span>
+            </span>
+          </label>
+
+          <div class="analyze-actions">
+            <button class="demo-button" type="button" id="analyzeButton">Analyze Traffic</button>
+            <button class="secondary-button" type="button" id="demoVideoButton">Load Demo Video</button>
           </div>
+
+          <div class="media-preview-panel">
+            <div class="media-preview-header">
+              <span class="field-label">Selected input</span>
+              <span class="status-chip info" id="mediaTypeBadge">No media</span>
+            </div>
+
+            <div class="selected-media-shell">
+              <video id="videoPreview" controls></video>
+              <div class="media-placeholder" id="mediaPlaceholder">
+                <strong>No traffic video selected yet</strong>
+                <p>Upload a traffic video to begin detection.</p>
+              </div>
+            </div>
+
+            <div class="media-meta" id="mediaMeta">Upload a traffic video for analysis.</div>
+          </div>
+        </div>
+
+        <div class="video-panel">
+          <div class="analysis-results" id="analysisResults">
+            <div class="processed-video" id="processedVideo" aria-live="polite">
+              <div class="video-placeholder">
+                <div>
+                  <strong>No analysis run yet</strong>
+                  <p>Select a traffic video, then click Analyze Traffic.</p>
+                </div>
+              </div>
+              <video id="processedVideoStage" controls></video>
+            </div>
+
+            <div class="progress-box" id="analysisProgress" hidden>
+              <strong id="analysisProgressTitle">Analyzing traffic…</strong>
+              <div class="progress-track"><span id="analysisProgressValue"></span></div>
+              <div class="progress-steps" id="analysisProgressSteps"></div>
+            </div>
+
+            <div class="result-grid" id="analysisStats"></div>
+            <div>
+              <h3 class="panel-title" style="margin-bottom: 12px;">Detected Events</h3>
+              <div class="detection-list" id="detectionList"></div>
+            </div>
+            <div id="mediaTimelineWrap" class="timeline-panel" hidden>
+              <h3 class="panel-title" style="margin-bottom: 12px;">Video Timeline</h3>
+              <div class="timeline-list" id="mediaTimeline"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="traffic-map" aria-labelledby="map-title">
+      <div class="panel-header">
+        <div>
+          <p class="eyebrow">Camera Network</p>
+          <h2 class="panel-title" id="map-title">Traffic Map</h2>
+        </div>
+        <span class="status-chip low">Demo City</span>
+      </div>
+
+      <div class="map-layout">
+        <div class="map-panel">
+          <div class="map-surface" id="mapSurface" aria-label="Traffic camera map"></div>
+          <div class="map-legend" aria-label="Map legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:#53b98b"></span>Normal</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#f0bb3d"></span>Moderate</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#f1874a"></span>High</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#e65e5e"></span>Accident</span>
+          </div>
+        </div>
+
+        <div class="camera-card">
+          <div class="panel-header">
+            <h3 class="panel-title">Camera Status</h3>
+            <span class="status-chip info">12 Live</span>
+          </div>
+          <div class="list-stack" id="cameraList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="analytics" aria-labelledby="analytics-title">
+      <div class="panel-header">
+        <div>
+          <p class="eyebrow">Analytics</p>
+          <h2 class="panel-title" id="analytics-title">Road Safety Insights</h2>
+        </div>
+        <span class="status-chip info">Traffic Trends</span>
+      </div>
+
+      <div class="analytics-grid" id="analyticsGrid"></div>
+
+      <div class="dashboard-grid" style="margin-top: 22px;">
+        <div class="dashboard-panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Violations by Hour</h3>
+          </div>
+          <div class="chart-bars" id="violationsByHour"></div>
+        </div>
+
+        <div class="dashboard-panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Violations by Type</h3>
+          </div>
+          <div class="chart-bars tall" id="violationsByType"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="driver-safety" aria-labelledby="driver-safety-title">
+      <div class="panel-header">
+        <div>
+          <p class="eyebrow">Driver Safety</p>
+          <h2 class="panel-title" id="driver-safety-title">Drive Lock</h2>
+        </div>
+        <span class="status-chip info">Safe Driving Mode</span>
+      </div>
+
+      <div class="driver-section">
+        <div class="dashboard-panel phone-demo-wrap">
+          <div class="driver-summary">
+            <div class="driver-stat">
+              <span class="label">Current speed</span>
+              <strong><span id="speedValueDriver">42</span> km/h</strong>
+            </div>
+            <div class="driver-stat">
+              <span class="label">Safety limit</span>
+              <strong><span id="limitValueDriver">60</span> km/h</strong>
+            </div>
+            <div class="driver-stat">
+              <span class="label">Driver mode</span>
+              <strong id="driverModeStatus">ACTIVE</strong>
+            </div>
+          </div>
+
+          <div class="phone-shell" aria-live="polite" style="margin-top: 8px;">
+            <div class="phone-camera" aria-hidden="true"></div>
+            <div class="phone-screen" id="driverPhoneScreen">
+              <p class="phone-time" id="phoneTimeDriver">09:41</p>
+              <div class="lock-icon" id="driverLockIcon" aria-hidden="true"></div>
+              <h2 id="driverPhoneTitle">Phone available</h2>
+              <p id="driverPhoneMessage">Speed is under your safety limit. Navigation and music controls stay easy to reach.</p>
+              <div class="phone-actions">
+                <button type="button" id="emergencyButtonDriver">Emergency call</button>
+                <button type="button" id="verifyButtonDriver">Passenger verify</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="status-strip" style="margin-top: 8px;">
+            <div>
+              <span class="label">State</span>
+              <strong id="driverStatusBadge">SAFE</strong>
+            </div>
+            <div>
+              <span class="label">Phone</span>
+              <strong id="phoneStateBadge">Open</strong>
+            </div>
+            <div>
+              <span class="label">Emergency</span>
+              <strong>Ready</strong>
+            </div>
+          </div>
+
+          <div class="demo-actions" aria-label="Driver safety controls">
+            <button class="demo-button" type="button" id="demoButtonDriver">Run demo drive</button>
+            <button class="demo-button quiet" type="button" id="resetButtonDriver">Reset safe speed</button>
+          </div>
+        </div>
+
+        <div class="driver-info">
+          <h3>How the safety logic works</h3>
+          <ul>
+            <li>Vehicle speed is compared against the configured safety threshold.</li>
+            <li>Below the limit, the phone remains available for normal use.</li>
+            <li>Above the limit, Safe Driving Mode restricts distracting interactions.</li>
+            <li>Emergency calls, navigation, and essential controls remain accessible.</li>
+            <li>Passenger mode can be enabled with verification when a passenger is using the device.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps-section" id="safety-rules" aria-labelledby="rules-title">
+      <div class="section-heading">
+        <p class="eyebrow">Safety rules</p>
+        <h2 id="rules-title">Protected driving, not blocked emergency support</h2>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card">
+          <img src="https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?auto=format&fit=crop&w=900&q=80" alt="Dashboard inside car">
+          <span>01</span>
+          <h3>Detect Traffic</h3>
+          <p>AI analyzes traffic video and identifies congestion, violations, and high-risk movement patterns.</p>
         </article>
-        <article>
-          <span class="rule-dot"></span>
-          <div>
-            <h3>Passenger mode needs proof</h3>
-            <p>A short verification step helps prevent drivers from bypassing the lock.</p>
-          </div>
+        <article class="step-card">
+          <img src="https://images.unsplash.com/photo-1512428559087-560fa5ceab42?auto=format&fit=crop&w=900&q=80" alt="Driver looking at road">
+          <span>02</span>
+          <h3>Understand Risk</h3>
+          <p>The system identifies violations, congestion and emergencies before they escalate.</p>
         </article>
-        <article>
-          <span class="rule-dot"></span>
-          <div>
-            <h3>Parents and fleets can set limits</h3>
-            <p>Shared rules can protect teen drivers, delivery teams, and company vehicles.</p>
-          </div>
+        <article class="step-card">
+          <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=900&q=80" alt="Road traffic">
+          <span>03</span>
+          <h3>Alert in Real Time</h3>
+          <p>Operators receive immediate safety alerts and can respond with traffic monitoring context.</p>
+        </article>
+        <article class="step-card">
+          <img src="https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&fit=crop&w=900&q=80" alt="Phone in a car">
+          <span>04</span>
+          <h3>Protect Drivers</h3>
+          <p>Speed-aware Safe Driving Mode reduces distraction while keeping emergency access available.</p>
+        </article>
+        <article class="step-card">
+          <img src="https://images.unsplash.com/photo-1551818011-7d12f9529e51?auto=format&fit=crop&w=900&q=80" alt="Analytics dashboard">
+          <span>05</span>
+          <h3>Analyze Trends</h3>
+          <p>Traffic data becomes actionable insights that help improve safety across intersections.</p>
         </article>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <p>Drive safer. Let the phone wait.</p>
+    <p>DriveLock AI is a unified road-safety intelligence platform.</p>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js"></script>
+  <script type="module" src="script.js"></script>
 </body>
 
 </html>
